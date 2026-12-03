@@ -80,6 +80,7 @@ const fields: FieldConfig[] = [
 
 // Os valores iniciais ja entram preenchidos: o HTML estatico sai com Masculino e Moderado marcados.
 const values = ref<FormValues>(applyDefaults(fields, {}))
+const { autofilled } = useProfileAutofill(fields, values)
 const result = ref<CaloriesResult | null>(null)
 
 function calculate(parsed: ParsedValues) {
@@ -115,7 +116,9 @@ const activityTable = {
         submit-label="Calcular minhas calorias"
         aria-labelledby="calc-title"
         @submit="calculate"
-      />
+      >
+        <template #before><CalculatorAutofillNotice :filled="autofilled" /></template>
+      </CalculatorForm>
       <CalculatorResult
         v-if="result"
         :headline="result.headline"

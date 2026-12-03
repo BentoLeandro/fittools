@@ -21,14 +21,6 @@ watch(
   }
 )
 
-// Sem nome carregado (token salvo mas usuario ainda nao buscado, ou API fora do ar) a inicial
-// fica vazia e o avatar mostra um icone neutro em vez de um caractere sem sentido.
-const initial = computed(() => userStore.userName.trim().charAt(0).toUpperCase())
-
-function handleLogout() {
-  userStore.logout()
-  navigateTo('/')
-}
 </script>
 
 <template>
@@ -78,21 +70,7 @@ function handleLogout() {
         <!-- O estado de login so existe no navegador: o HTML gerado no build e sempre o de
              visitante. Por isso o bloco fica em ClientOnly, com "Entrar" como conteudo inicial. -->
         <ClientOnly>
-          <div v-if="userStore.isAuthenticated" class="flex items-center gap-2">
-            <NuxtLink
-              to="/perfil"
-              aria-label="Meu perfil"
-              class="grid h-9 w-9 place-items-center rounded-full bg-brand font-extrabold text-on-brand hover:no-underline"
-            >
-              <template v-if="initial">{{ initial }}</template>
-              <svg v-else aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 fill-current">
-                <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2.25c-4.1 0-7.5 2.2-7.5 4.9V21h15v-1.85c0-2.7-3.4-4.9-7.5-4.9Z" />
-              </svg>
-            </NuxtLink>
-            <button type="button" class="btn btn-ghost !px-3 !py-1.5" @click="handleLogout">
-              Sair
-            </button>
-          </div>
+          <CommonUserMenu v-if="userStore.isAuthenticated" />
           <NuxtLink v-else to="/login" class="btn btn-primary !py-2 hover:no-underline">
             Entrar
           </NuxtLink>

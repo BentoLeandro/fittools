@@ -16,12 +16,14 @@ const props = withDefaults(
   defineProps<{
     fields: FieldConfig[]
     submitLabel?: string
+    /** Verbo usado em "Corrija N campos para ___." (padrão: calcular). */
+    actionVerb?: string
     /** Desabilita o botão e marca o formulário como ocupado. */
     loading?: boolean
     /** Erro do cálculo (ex.: medidas incoerentes), exibido acima do botão. */
     error?: string
   }>(),
-  { submitLabel: 'Calcular', loading: false, error: undefined }
+  { submitLabel: 'Calcular', actionVerb: 'calcular', loading: false, error: undefined }
 )
 
 const emit = defineEmits<{
@@ -98,8 +100,8 @@ async function onSubmit() {
     <p v-if="submitted && errorCount > 0" role="alert" class="mt-4 text-[0.88rem] font-semibold text-danger">
       {{
         errorCount === 1
-          ? 'Corrija 1 campo para calcular.'
-          : `Corrija ${errorCount} campos para calcular.`
+          ? `Corrija 1 campo para ${actionVerb}.`
+          : `Corrija ${errorCount} campos para ${actionVerb}.`
       }}
     </p>
     <p v-else-if="error" role="alert" class="mt-4 text-[0.88rem] font-semibold text-danger">{{ error }}</p>

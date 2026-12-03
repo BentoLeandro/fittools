@@ -54,6 +54,7 @@ const fields: FieldConfig[] = [
 ]
 
 const values = ref<FormValues>({})
+const { autofilled } = useProfileAutofill(fields, values)
 const result = ref<BmiResult | null>(null)
 
 function calculate(parsed: ParsedValues) {
@@ -77,7 +78,9 @@ function calculate(parsed: ParsedValues) {
         submit-label="Calcular meu IMC"
         aria-labelledby="calc-title"
         @submit="calculate"
-      />
+      >
+        <template #before><CalculatorAutofillNotice :filled="autofilled" /></template>
+      </CalculatorForm>
       <CalculatorResult v-if="result" :headline="result.headline" :cards="result.cards" :note="result.note">
         <template #extra>
           <div class="mt-3.5 rounded-2xl border border-accent/35 bg-gradient-to-br from-[#1b1440] to-[#0f2740] p-5">

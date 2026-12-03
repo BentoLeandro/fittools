@@ -23,3 +23,9 @@ export function hasStoredToken(storage: StorageReader | undefined, key: string):
 export function buildLoginRedirect(to: { fullPath: string }) {
   return { path: LOGIN_PATH, query: { redirect: to.fullPath } }
 }
+
+/** A rota exige login? (`definePageMeta({ middleware: 'auth' })`, sozinho ou numa lista.) */
+export function requiresAuth(meta: { middleware?: unknown } | undefined): boolean {
+  const middleware = meta?.middleware
+  return Array.isArray(middleware) ? middleware.includes('auth') : middleware === 'auth'
+}

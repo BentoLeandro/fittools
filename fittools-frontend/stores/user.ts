@@ -38,6 +38,8 @@ export const useUserStore = defineStore('user', () => {
   }))
   const user = ref<User | null>(null)
   const healthProfile = ref<HealthProfile | null>(null)
+  /** Busca de usuário e perfil em andamento (compartilhada entre quem pedir ao mesmo tempo). */
+  let inFlight: Promise<boolean> | null = null
 
   const isAuthenticated = computed(() => !!token.value)
   const currentUser = computed(() => user.value)
@@ -74,15 +76,27 @@ export const useUserStore = defineStore('user', () => {
    */
   async function fetchUserData(): Promise<boolean> {
     if (!token.value) return false
-    try {
-      const data = await apiFetch<MeResponse>('/api/v1/users/me')
-      user.value = data.user
-      healthProfile.value = data.health_profile
-      return true
-    } catch (error) {
-      if (getStatus(error) === 401) logout()
-      return false
-    }
+    // O login, o plugin de inicialização e a página de perfil podem pedir ao mesmo tempo:
+    // todos esperam a mesma requisição em vez de disparar três.
+    if (inFlight) return inFlight
+    const requestedWith = token.value
+    inFlight = (async () => {
+      try {
+        const data = await apiFetch<MeResponse>('/api/v1/users/me')
+        // Se a pessoa saiu (ou entrou com outra conta) enquanto a resposta vinha, ela não vale mais.
+        if (token.value !== requestedWith) return false
+        user.value = data.user
+        healthProfile.value = data.health_profile
+        return true
+      } catch (error) {
+        // Um 401 de uma sessão que já foi trocada não pode derrubar a sessão nova.
+        if (getStatus(error) === 401 && token.value === requestedWith) logout()
+        return false
+      } finally {
+        inFlight = null
+      }
+    })()
+    return inFlight
   }
 
   /**

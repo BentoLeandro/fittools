@@ -37,12 +37,12 @@ export interface HealthProfile {
 
 /** Dados enviados ao salvar o perfil (PUT /api/v1/users/me/profile). */
 export interface HealthProfileInput {
-  weight_kg?: number
-  height_cm?: number
-  age?: number
-  sex?: Sex
-  activity_level?: ActivityLevel
-  fitness_goal?: FitnessGoal
+  weight_kg?: number | null
+  height_cm?: number | null
+  age?: number | null
+  sex?: Sex | null
+  activity_level?: ActivityLevel | null
+  fitness_goal?: FitnessGoal | null
 }
 
 /** Corpo de POST /api/v1/auth/login. */

@@ -122,6 +122,7 @@ const fields: FieldConfig[] = [
 
 // Os valores iniciais já entram preenchidos: o HTML estático sai com "Masculino" marcado.
 const values = ref<FormValues>(applyDefaults(fields, {}))
+const { autofilled } = useProfileAutofill(fields, values)
 const result = ref<BodyFatSuccess | null>(null)
 const formError = ref<string | undefined>()
 
@@ -167,7 +168,9 @@ const referenceTable = {
         submit-label="Calcular meu percentual de gordura"
         aria-labelledby="calc-title"
         @submit="calculate"
-      />
+      >
+        <template #before><CalculatorAutofillNotice :filled="autofilled" /></template>
+      </CalculatorForm>
       <CalculatorResult v-if="result" :headline="result.headline" :cards="result.cards" :note="result.note">
         <template #extra>
           <div class="mt-3.5 rounded-2xl border border-accent/35 bg-gradient-to-br from-[#1b1440] to-[#0f2740] p-5">

@@ -23,6 +23,12 @@ function formatPt(n: number): string {
   return String(n).replace('.', ',')
 }
 
+/** Quantas casas decimais o texto tem ("75,55" tem 2; "75" e "75," não passam pelo parse). */
+function decimalPlaces(text: string): number {
+  const match = /[.,](\d+)$/.exec(text.trim())
+  return match ? match[1].length : 0
+}
+
 /** Campo visível? Campos escondidos por `showIf` não são validados nem enviados. */
 export function isFieldVisible(field: FieldConfig, values: FormValues): boolean {
   return field.showIf ? field.showIf(values) : true
@@ -45,6 +51,11 @@ export function validateField(field: FieldConfig, raw: string | undefined): stri
   const n = parseDecimal(value)
   if (Number.isNaN(n)) return 'Digite apenas números, usando vírgula ou ponto para decimais.'
   if (field.integer && !Number.isInteger(n)) return 'Use um número inteiro, sem casas decimais.'
+  if (field.maxDecimals !== undefined && decimalPlaces(value) > field.maxDecimals) {
+    return field.maxDecimals === 0
+      ? 'Use um número inteiro, sem casas decimais.'
+      : `Use no máximo ${field.maxDecimals} ${field.maxDecimals === 1 ? 'casa decimal' : 'casas decimais'}.`
+  }
 
   const unit = field.unit ? ` ${field.unit}` : ''
   const { min, max } = field

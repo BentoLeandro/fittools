@@ -39,6 +39,8 @@ export interface NumberFieldConfig extends BaseField {
   max?: number
   /** Só aceita número inteiro (idade, repetições, minutos). */
   integer?: boolean
+  /** Máximo de casas decimais (a API do perfil aceita até 2 em peso e altura). */
+  maxDecimals?: number
 }
 
 export interface SelectFieldConfig extends BaseField {

@@ -202,3 +202,60 @@ describe('userStore: updateHealthProfile', () => {
     expect(store.isAuthenticated).toBe(false)
   })
 })
+describe('userStore: fetchUserData compartilhado', () => {
+  it('chamadas simultâneas esperam a MESMA requisição', async () => {
+    localStorage.setItem(AUTH_TOKEN_KEY, 'abc.def.ghi')
+    let resolve!: (value: unknown) => void
+    fetchMock.mockReturnValue(new Promise((r) => (resolve = r)))
+    const store = useUserStore()
+    const a = store.fetchUserData()
+    const b = store.fetchUserData()
+    const c = store.fetchUserData()
+    resolve({ user: fakeUser, health_profile: fakeProfile })
+    expect(await Promise.all([a, b, c])).toEqual([true, true, true])
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('depois que termina, uma nova chamada busca de novo', async () => {
+    localStorage.setItem(AUTH_TOKEN_KEY, 'abc.def.ghi')
+    fetchMock.mockResolvedValue({ user: fakeUser, health_profile: fakeProfile })
+    const store = useUserStore()
+    await store.fetchUserData()
+    await store.fetchUserData()
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('depois de uma falha, a próxima chamada tenta de novo', async () => {
+    localStorage.setItem(AUTH_TOKEN_KEY, 'abc.def.ghi')
+    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValueOnce({ user: fakeUser, health_profile: null })
+    const store = useUserStore()
+    expect(await store.fetchUserData()).toBe(false)
+    expect(await store.fetchUserData()).toBe(true)
+  })
+
+  it('resposta de uma sessão que já foi trocada é descartada', async () => {
+    localStorage.setItem(AUTH_TOKEN_KEY, 'token.antigo.a')
+    let resolve!: (value: unknown) => void
+    fetchMock.mockReturnValue(new Promise((r) => (resolve = r)))
+    const store = useUserStore()
+    const pending = store.fetchUserData()
+    store.login('token.novo.b', { ...fakeUser, name: 'Outra Pessoa' })
+    resolve({ user: fakeUser, health_profile: fakeProfile })
+    expect(await pending).toBe(false)
+    expect(store.user?.name).toBe('Outra Pessoa')
+    expect(store.healthProfile).toBeNull()
+  })
+
+  it('um 401 da sessão antiga não derruba a sessão nova', async () => {
+    localStorage.setItem(AUTH_TOKEN_KEY, 'token.antigo.a')
+    let reject!: (reason: unknown) => void
+    fetchMock.mockReturnValue(new Promise((_, r) => (reject = r)))
+    const store = useUserStore()
+    const pending = store.fetchUserData()
+    store.login('token.novo.b', fakeUser)
+    reject(httpError(401))
+    expect(await pending).toBe(false)
+    expect(store.isAuthenticated).toBe(true)
+    expect(store.token).toBe('token.novo.b')
+  })
+})
