@@ -27,3 +27,9 @@ Thumbs.db
 
 # Cache local do Nitro (Nuxt)
 .data/
+
+# Playwright (testes E2E): resultados e relatórios locais
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/

@@ -1,25 +1,7 @@
 <script setup lang="ts">
 import { CALCULATORS, SITE } from '~/utils/site'
 
-const title = 'FitTools Brasil — Calculadoras Fitness Gratuitas'
-const description =
-  'Calcule IMC, calorias, proteína, gordura corporal, 1RM, zonas de frequência cardíaca, hidratação e pace de corrida. Gratuito, com fórmulas científicas.'
-
-const site = useSiteConfig()
-
-useSeoMeta({
-  title,
-  description,
-  ogTitle: title,
-  ogDescription: description,
-  ogType: 'website',
-  ogSiteName: SITE.name,
-  ogLocale: 'pt_BR',
-  ogUrl: `${site.url}/`
-})
-
-// A Task 9.1 revisa canonical e Twitter Card em todas as paginas; a home ja sai com canonical.
-useHead({ link: [{ rel: 'canonical', href: `${site.url}/` }] })
+usePageSeo('/')
 </script>
 
 <template>

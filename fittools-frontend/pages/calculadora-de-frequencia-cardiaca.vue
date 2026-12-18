@@ -36,16 +36,7 @@ const faq: FaqItem[] = [
   }
 ]
 
-useCalculatorSeo({
-  path: '/calculadora-de-frequencia-cardiaca',
-  title: 'Calculadora de Frequência Cardíaca e Zonas de Treino | FitTools',
-  description:
-    'Calcule sua FC máxima pela fórmula de Tanaka e descubra suas zonas de treinamento cardiovascular (Z1 a Z5) pelo método de frequência cardíaca de reserva de Karvonen.',
-  ogTitle: 'Calculadora de Frequência Cardíaca e Zonas de Treino — FitTools',
-  ogDescription: 'Prescreva seu cardio no ritmo exato: Zonas 1 a 5 calculadas com a equação de reserva de Karvonen.',
-  appName: 'Calculadora de Zonas Cardíacas FitTools',
-  faq
-})
+useCalculatorSeo({ path: '/calculadora-de-frequencia-cardiaca', faq })
 
 const fields: FieldConfig[] = [
   { type: 'number', name: 'age', label: 'Idade', unit: 'anos', placeholder: '30', min: 14, max: 100, integer: true },
@@ -90,7 +81,7 @@ function calculate(parsed: ParsedValues) {
       >
         <template #before><CalculatorAutofillNotice :filled="autofilled" /></template>
       </CalculatorForm>
-      <CalculatorResult v-if="result" :headline="result.headline" :cards="result.cards" :note="result.note">
+      <LazyCalculatorResult v-if="result" :headline="result.headline" :cards="result.cards" :note="result.note">
         <template #extra>
           <div class="mt-3.5 rounded-2xl border border-accent/35 bg-gradient-to-br from-[#1b1440] to-[#0f2740] p-5">
             <h3 class="text-[1.05rem] font-bold text-white">Treine no ritmo exato</h3>
@@ -102,7 +93,7 @@ function calculate(parsed: ParsedValues) {
             </NuxtLink>
           </div>
         </template>
-      </CalculatorResult>
+      </LazyCalculatorResult>
     </section>
 
     <article class="calc-prose mt-10">
@@ -134,11 +125,11 @@ function calculate(parsed: ParsedValues) {
         <NuxtLink to="/calculadora-de-pace"><b>Calculadora de Pace</b></NuxtLink>.
       </p>
 
-      <CalculatorFaq :items="faq" />
+      <LazyCalculatorFaq hydrate-on-visible :items="faq" />
     </article>
 
     <div class="mt-9 max-w-[760px]">
-      <CalculatorScientificRef :references="['tanaka', 'karvonen']" />
+      <LazyCalculatorScientificRef hydrate-on-visible :references="['tanaka', 'karvonen']" />
     </div>
   </div>
 </template>

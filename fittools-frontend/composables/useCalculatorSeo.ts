@@ -1,44 +1,29 @@
-import { buildFaqLd, buildWebApplicationLd, serializeJsonLd, type FaqItem } from '~/utils/seo'
+import { CALCULATOR_DISCLAIMER, DISCLAIMER_ELEMENT_ID } from '~/utils/site'
+import { buildStructuredDataScripts, type FaqItem } from '~/utils/seo'
 
 export interface CalculatorSeoOptions {
-  /** Caminho da página, idêntico ao do site antigo (ex.: "/calculadora-de-imc"). */
+  /** Caminho da página, idêntico ao do site antigo (ex.: "/calculadora-de-imc"). Os textos vêm de `PAGE_META`. */
   path: string
-  title: string
-  description: string
-  /** Padrão: o mesmo `title` / `description`. */
-  ogTitle?: string
-  ogDescription?: string
-  /** Nome do aplicativo no JSON-LD (ex.: "Calculadora de IMC FitTools"). */
-  appName: string
   /** Perguntas frequentes: viram o JSON-LD FAQPage e devem ser as mesmas exibidas na página. */
   faq: FaqItem[]
 }
 
 /**
- * Meta tags da página de uma calculadora: título, descrição, Open Graph, URL canônica e os
- * dados estruturados WebApplication + FAQPage (Requisitos 2.2, 2.3 e 2.4).
- * O domínio vem de `site.url` (nuxt.config), então o canonical sempre bate com a produção.
+ * Meta tags da página de uma calculadora: tudo de `usePageSeo` mais os dados estruturados
+ * WebApplication, FAQPage e WebPage com o aviso de saúde (Requisitos 2.3 e 11.7).
  */
 export function useCalculatorSeo(options: CalculatorSeoOptions) {
-  const site = useSiteConfig()
-  const url = `${site.url}${options.path}`
-
-  useSeoMeta({
-    title: options.title,
-    description: options.description,
-    ogTitle: options.ogTitle ?? options.title,
-    ogDescription: options.ogDescription ?? options.description,
-    ogType: 'website',
-    ogSiteName: site.name,
-    ogLocale: 'pt_BR',
-    ogUrl: url
-  })
+  const { meta, url } = usePageSeo(options.path)
 
   useHead({
-    link: [{ rel: 'canonical', href: url }],
-    script: [
-      { type: 'application/ld+json', innerHTML: serializeJsonLd(buildWebApplicationLd({ name: options.appName, url })) },
-      { type: 'application/ld+json', innerHTML: serializeJsonLd(buildFaqLd(options.faq)) }
-    ]
+    script: buildStructuredDataScripts({
+      appName: meta.appName ?? meta.title,
+      pageName: meta.title,
+      pageDescription: meta.description,
+      url,
+      faq: options.faq,
+      disclaimer: CALCULATOR_DISCLAIMER,
+      disclaimerSelector: `#${DISCLAIMER_ELEMENT_ID}`
+    })
   })
 }

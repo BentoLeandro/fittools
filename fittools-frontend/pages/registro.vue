@@ -3,17 +3,7 @@ import { AUTH_TOKEN_KEY } from '~/stores/user'
 import { hasStoredToken } from '~/utils/auth-guard'
 import { safeRedirect } from '~/utils/auth-forms'
 
-// Página privada: fora do sitemap e do robots.txt (nuxt.config) e marcada noindex aqui também.
-useHead({
-  title: 'Criar conta | FitTools Brasil',
-  meta: [
-    {
-      name: 'description',
-      content: 'Crie sua conta gratuita no FitTools para salvar seu perfil de saúde e preencher as calculadoras automaticamente.'
-    },
-    { name: 'robots', content: 'noindex, nofollow' }
-  ]
-})
+usePageSeo('/registro')
 
 const userStore = useUserStore()
 const route = useRoute()

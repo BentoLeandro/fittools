@@ -47,16 +47,7 @@ const faq: FaqItem[] = [
   }
 ]
 
-useCalculatorSeo({
-  path: '/calculadora-de-proteina',
-  title: 'Calculadora de Proteína Diária — Padrão ISSN e Helms | FitTools',
-  description:
-    'Descubra quantos gramas de proteína ingerir por dia conforme seu peso corporal e objetivo: hipertrofia, definição (cutting) ou saúde geral. Baseado no posicionamento da ISSN.',
-  ogTitle: 'Calculadora de Proteína Diária — FitTools',
-  ogDescription: 'Calcule sua ingestão proteica ideal com base nas diretrizes da International Society of Sports Nutrition.',
-  appName: 'Calculadora de Proteína FitTools',
-  faq
-})
+useCalculatorSeo({ path: '/calculadora-de-proteina', faq })
 
 const fields: FieldConfig[] = [
   { type: 'number', name: 'kg', label: 'Peso corporal', unit: 'kg', placeholder: '75', min: 30, max: 300 },
@@ -110,7 +101,7 @@ const foodsTable = {
       >
         <template #before><CalculatorAutofillNotice :filled="autofilled" /></template>
       </CalculatorForm>
-      <CalculatorResult v-if="result" :headline="result.headline" :cards="result.cards" :note="result.note">
+      <LazyCalculatorResult v-if="result" :headline="result.headline" :cards="result.cards" :note="result.note">
         <template #extra>
           <div class="mt-3.5 rounded-2xl border border-accent/35 bg-gradient-to-br from-[#1b1440] to-[#0f2740] p-5">
             <h3 class="text-[1.05rem] font-bold text-white">Quantas calorias comer por dia?</h3>
@@ -122,7 +113,7 @@ const foodsTable = {
             </NuxtLink>
           </div>
         </template>
-      </CalculatorResult>
+      </LazyCalculatorResult>
     </section>
 
     <article class="calc-prose mt-10">
@@ -159,7 +150,7 @@ const foodsTable = {
         Veja quanto de proteína há em 100 gramas de alimentos comuns no dia a dia. Os valores são
         aproximados e variam conforme o preparo e a marca.
       </p>
-      <CalculatorDataTable class="mt-3" v-bind="foodsTable" />
+      <LazyCalculatorDataTable hydrate-on-visible class="mt-3" v-bind="foodsTable" />
       <p class="!text-[0.8rem] !text-muted">
         Fonte: Tabela Brasileira de Composição de Alimentos (TACO, 4ª edição) e tabela de composição
         nutricional do IBGE (2011).
@@ -169,11 +160,11 @@ const foodsTable = {
         <NuxtLink to="/calculadora-de-calorias"><b>Calculadora de Calorias</b></NuxtLink>.
       </p>
 
-      <CalculatorFaq :items="faq" />
+      <LazyCalculatorFaq hydrate-on-visible :items="faq" />
     </article>
 
     <div class="mt-9 max-w-[760px]">
-      <CalculatorScientificRef :references="['issn', 'helms']" />
+      <LazyCalculatorScientificRef hydrate-on-visible :references="['issn', 'helms']" />
     </div>
   </div>
 </template>

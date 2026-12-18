@@ -1,0 +1,70 @@
+{
+  "page": "/perfil",
+  "base_url_tested": "http://127.0.0.1:4173",
+  "lighthouse_version": "13.5.0",
+  "form_factor": "mobile",
+  "throttling": "simulate (4G lenta simulada)",
+  "runs": 3,
+  "performance_all_runs": [
+    89,
+    99,
+    91
+  ],
+  "performance_median": 91,
+  "median_run": {
+    "scores": {
+      "performance": 91,
+      "accessibility": 100,
+      "best-practices": 81,
+      "seo": 63
+    },
+    "best_practices_without_antivirus_script": 100,
+    "insecure_requests": [
+      "http://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=J_qOnNIsS7HHLmAkbiDfGrugXSNUTsjgYW0bBjdk7Q7E6adfjTdKji_np-iscaz6"
+    ],
+    "metrics": {
+      "fcp_ms": 1384,
+      "lcp_ms": 1384,
+      "tbt_ms": 364,
+      "cls": 0.001,
+      "speed_index_ms": 1384
+    },
+    "transfer_kb": {
+      "javascript": 0,
+      "document": 38,
+      "total": 38
+    },
+    "final_url": "http://127.0.0.1:4173/perfil",
+    "api_users_me": [
+      200,
+      204
+    ],
+    "failing": {
+      "performance": [
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.72,
+          "weight": 30
+        }
+      ],
+      "accessibility": [],
+      "best-practices": [
+        {
+          "id": "is-on-https",
+          "title": "Does not use HTTPS",
+          "score": 0,
+          "weight": 5
+        }
+      ],
+      "seo": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0,
+          "weight": 4.043478260869565
+        }
+      ]
+    }
+  }
+}

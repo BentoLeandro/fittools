@@ -1,0 +1,39 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "10.1 Configurar Playwright para testes E2E": [
+      {
+        "executionId": "52fd31c0-117a-40c0-81e9-e047474c16a7",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797387927644
+      },
+      {
+        "executionId": "52fd31c0-117a-40c0-81e9-e047474c16a7",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797387930260
+      },
+      {
+        "executionId": "52fd31c0-117a-40c0-81e9-e047474c16a7",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797388488035
+      }
+    ],
+    "10.2 Criar testes E2E de autenticação": [
+      {
+        "executionId": "fa5a2e80-26e3-4bbe-8a70-ade189d38216",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797476474548
+      },
+      {
+        "executionId": "fa5a2e80-26e3-4bbe-8a70-ade189d38216",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797476480578
+      },
+      {
+        "executionId": "fa5a2e80-26e3-4bbe-8a70-ade189d38216",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797533780382
+      }
+    ]
+  }
+}

@@ -39,16 +39,7 @@ const faq: FaqItem[] = [
   }
 ]
 
-useCalculatorSeo({
-  path: '/calculadora-de-gordura-corporal',
-  title: 'Calculadora de Percentual de Gordura — Método Marinha dos EUA | FitTools',
-  description:
-    'Estime seu percentual de gordura corporal (%BF) e sua quantidade de massa magra utilizando apenas fita métrica e a fórmula oficial da Marinha Norte-Americana (US Navy).',
-  ogTitle: 'Calculadora de Gordura Corporal (US Navy) — FitTools',
-  ogDescription: 'Estime sua composição corporal com alta precisão sem precisar de bioimpedância ou adipômetro.',
-  appName: 'Calculadora de Gordura US Navy FitTools',
-  faq
-})
+useCalculatorSeo({ path: '/calculadora-de-gordura-corporal', faq })
 
 // O quadril só vale para mulheres. A cintura tem a mesma chave nos dois sexos, mas a orientação
 // de medida é diferente; só um dos dois campos fica visível por vez (showIf).
@@ -171,7 +162,7 @@ const referenceTable = {
       >
         <template #before><CalculatorAutofillNotice :filled="autofilled" /></template>
       </CalculatorForm>
-      <CalculatorResult v-if="result" :headline="result.headline" :cards="result.cards" :note="result.note">
+      <LazyCalculatorResult v-if="result" :headline="result.headline" :cards="result.cards" :note="result.note">
         <template #extra>
           <div class="mt-3.5 rounded-2xl border border-accent/35 bg-gradient-to-br from-[#1b1440] to-[#0f2740] p-5">
             <h3 class="text-[1.05rem] font-bold text-white">Quantas calorias comer por dia?</h3>
@@ -183,7 +174,7 @@ const referenceTable = {
             </NuxtLink>
           </div>
         </template>
-      </CalculatorResult>
+      </LazyCalculatorResult>
     </section>
 
     <article class="calc-prose mt-10">
@@ -220,7 +211,7 @@ const referenceTable = {
 
       <h2>Tabela de referência de gordura corporal</h2>
       <p>Diferente do IMC, o percentual de gordura reflete diretamente a qualidade da composição física:</p>
-      <CalculatorDataTable class="mt-3" v-bind="referenceTable" />
+      <LazyCalculatorDataTable hydrate-on-visible class="mt-3" v-bind="referenceTable" />
 
       <h2>Limitações do método</h2>
       <p>
@@ -232,11 +223,11 @@ const referenceTable = {
         <NuxtLink to="/calculadora-de-imc"><b>cálculo do IMC</b></NuxtLink>.
       </p>
 
-      <CalculatorFaq :items="faq" />
+      <LazyCalculatorFaq hydrate-on-visible :items="faq" />
     </article>
 
     <div class="mt-9 max-w-[760px]">
-      <CalculatorScientificRef :references="['navy']" />
+      <LazyCalculatorScientificRef hydrate-on-visible :references="['navy']" />
     </div>
   </div>
 </template>

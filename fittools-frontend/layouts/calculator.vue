@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CALCULATOR_DISCLAIMER } from '~/utils/site'
+import { CALCULATOR_DISCLAIMER, DISCLAIMER_ELEMENT_ID } from '~/utils/site'
 </script>
 
 <template>
@@ -11,6 +11,7 @@ import { CALCULATOR_DISCLAIMER } from '~/utils/site'
       <slot />
 
       <p
+        :id="DISCLAIMER_ELEMENT_ID"
         role="note"
         class="mt-10 rounded-[14px] border border-danger/30 bg-danger/10 p-4 text-[0.82rem] text-[#ffd9da]"
       >

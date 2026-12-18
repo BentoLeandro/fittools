@@ -1,13 +1,11 @@
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { CALCULATORS, LEGAL_LINKS } from './utils/site'
+import { PRIVATE_ROUTES, SITEMAP, buildSitemapRouteRules } from './utils/site-routes'
 
 // Rotas das calculadoras (fonte unica: utils/site.ts). As URLs devem ser identicas as do
 // site antigo (Requisitos 2.10 e 14.2); por isso a hidratacao e /calculadora-de-agua.
 const CALCULATOR_ROUTES = CALCULATORS.map((calculator) => calculator.path)
-
-// Paginas privadas ou de autenticacao: fora do sitemap e bloqueadas no robots.txt.
-const PRIVATE_ROUTES = ['/login', '/registro', '/perfil']
 
 // O menu e o rodape ja linkam para paginas que serao criadas nas proximas fases. Para o
 // pre-render nao tratar esses links como erro (e sem esconder erros reais), ele ignora so as
@@ -74,15 +72,27 @@ export default defineNuxtConfig({
     cssPath: '~/assets/css/tailwind.css'
   },
 
+  // Sitemap (Task 9.3): todas as rotas publicas do pre-render; as privadas ficam de fora.
+  // Prioridade e frequencia: home 1.0 semanal, calculadoras 0.9 mensal, demais paginas 0.5.
+  // O Google ignora `priority` e `changefreq`, mas outros buscadores usam. Sem `lastmod`: a data do
+  // build nao diz quando o CONTEUDO mudou, e um `lastmod` impreciso atrapalha mais do que ajuda.
   sitemap: {
-    exclude: PRIVATE_ROUTES
+    exclude: [...PRIVATE_ROUTES],
+    // A folha de estilo do sitemap so existe no servidor de desenvolvimento; no site estatico daria 404.
+    xsl: false,
+    defaults: { priority: SITEMAP.other.priority }
   },
+
+  // O @nuxtjs/sitemap le a chave `sitemap` das regras de rota em tempo de execucao, mas nao a declara nos
+  // tipos do Nuxt; por isso a conversao. O resultado e conferido no sitemap.xml gerado (tests/unit/sitemap-robots).
+  routeRules: buildSitemapRouteRules(CALCULATOR_ROUTES) as never,
 
   robots: {
     // Em subpasta (GitHub Pages) o robots.txt nao teria efeito (so vale na raiz do dominio) e o
     // modulo recusa gera-lo; o bloqueio fica por conta da meta noindex de cada pagina.
     robotsTxt: appBaseUrl === '/',
-    disallow: PRIVATE_ROUTES,
+    allow: ['/'],
+    disallow: [...PRIVATE_ROUTES],
     credits: false
   },
 

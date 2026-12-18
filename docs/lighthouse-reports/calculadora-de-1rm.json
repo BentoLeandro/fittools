@@ -1,0 +1,60 @@
+{
+  "page": "/calculadora-de-1rm",
+  "base_url_tested": "http://127.0.0.1:4173",
+  "lighthouse_version": "13.5.0",
+  "form_factor": "mobile",
+  "throttling": "simulate (4G lenta simulada)",
+  "runs": 3,
+  "performance_all_runs": [
+    95,
+    96,
+    96
+  ],
+  "performance_median": 96,
+  "median_run": {
+    "scores": {
+      "performance": 96,
+      "accessibility": 100,
+      "best-practices": 81,
+      "seo": 100
+    },
+    "best_practices_without_antivirus_script": 100,
+    "insecure_requests": [
+      "http://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=X-4fK6ml6lxEf_zZuvEHV51JOkbFIJCBhCBfXbtVGfkZnrHI8-Yscvh1sD3Txl47meHy3OdnZogS211Q8x0YWw"
+    ],
+    "metrics": {
+      "fcp_ms": 2105,
+      "lcp_ms": 2231,
+      "tbt_ms": 98,
+      "cls": 0,
+      "speed_index_ms": 2105
+    },
+    "transfer_kb": {
+      "javascript": 108,
+      "document": 46,
+      "total": 159
+    },
+    "final_url": "http://127.0.0.1:4173/calculadora-de-1rm",
+    "api_users_me": [],
+    "failing": {
+      "performance": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.81,
+          "weight": 10
+        }
+      ],
+      "accessibility": [],
+      "best-practices": [
+        {
+          "id": "is-on-https",
+          "title": "Does not use HTTPS",
+          "score": 0,
+          "weight": 5
+        }
+      ],
+      "seo": []
+    }
+  }
+}

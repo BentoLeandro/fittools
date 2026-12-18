@@ -42,16 +42,7 @@ const faq: FaqItem[] = [
   }
 ]
 
-useCalculatorSeo({
-  path: '/calculadora-de-calorias',
-  title: 'Calculadora de Calorias Diárias (TMB e TDEE) Grátis | FitTools',
-  description:
-    'Calcule sua TMB e seu gasto calórico diário (TDEE) pela equação de Mifflin-St Jeor e descubra quantas calorias comer para emagrecer, manter ou ganhar peso.',
-  ogTitle: 'Calculadora de Calorias e TMB — FitTools',
-  ogDescription: 'Descubra seu gasto calórico diário e as calorias ideais para emagrecer, manter ou ganhar peso.',
-  appName: 'Calculadora de Calorias FitTools',
-  faq
-})
+useCalculatorSeo({ path: '/calculadora-de-calorias', faq })
 
 // Calculadora para adultos: a equação de Mifflin-St Jeor foi desenvolvida com adultos de 19 a 78 anos.
 const fields: FieldConfig[] = [
@@ -119,7 +110,7 @@ const activityTable = {
       >
         <template #before><CalculatorAutofillNotice :filled="autofilled" /></template>
       </CalculatorForm>
-      <CalculatorResult
+      <LazyCalculatorResult
         v-if="result"
         :headline="result.headline"
         :cards="result.cards"
@@ -137,7 +128,7 @@ const activityTable = {
             </NuxtLink>
           </div>
         </template>
-      </CalculatorResult>
+      </LazyCalculatorResult>
     </section>
 
     <article class="calc-prose mt-10">
@@ -165,7 +156,7 @@ const activityTable = {
         Escolha o nível que melhor descreve a sua semana inteira, contando o trabalho e não só os
         treinos. Na dúvida, fique com o nível mais baixo.
       </p>
-      <CalculatorDataTable class="mt-3" v-bind="activityTable" />
+      <LazyCalculatorDataTable hydrate-on-visible class="mt-3" v-bind="activityTable" />
 
       <h2>Como usar o resultado para emagrecer, manter ou ganhar peso</h2>
       <ul>
@@ -194,11 +185,11 @@ const activityTable = {
         pessoas com doenças metabólicas devem buscar orientação profissional.
       </p>
 
-      <CalculatorFaq :items="faq" />
+      <LazyCalculatorFaq hydrate-on-visible :items="faq" />
     </article>
 
     <div class="mt-9 max-w-[760px]">
-      <CalculatorScientificRef :references="['mifflin']" />
+      <LazyCalculatorScientificRef hydrate-on-visible :references="['mifflin']" />
     </div>
   </div>
 </template>

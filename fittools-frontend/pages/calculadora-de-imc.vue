@@ -35,17 +35,7 @@ const faq: FaqItem[] = [
   }
 ]
 
-useCalculatorSeo({
-  path: '/calculadora-de-imc',
-  title: 'Calculadora de IMC Online Grátis — Tabela OMS e Peso Ideal | FitTools',
-  description:
-    'Calcule seu Índice de Massa Corporal (IMC), descubra sua faixa de peso saudável segundo a OMS e entenda as limitações do índice para praticantes de musculação.',
-  ogTitle: 'Calculadora de IMC e Peso Ideal — FitTools',
-  ogDescription:
-    'Calcule seu IMC em segundos e descubra sua faixa de peso ideal conforme a Organização Mundial da Saúde.',
-  appName: 'Calculadora de IMC FitTools',
-  faq
-})
+useCalculatorSeo({ path: '/calculadora-de-imc', faq })
 
 // Faixas plausíveis para adultos (Task 7.5): 30–300 kg e 120–230 cm.
 const fields: FieldConfig[] = [
@@ -81,7 +71,7 @@ function calculate(parsed: ParsedValues) {
       >
         <template #before><CalculatorAutofillNotice :filled="autofilled" /></template>
       </CalculatorForm>
-      <CalculatorResult v-if="result" :headline="result.headline" :cards="result.cards" :note="result.note">
+      <LazyCalculatorResult v-if="result" :headline="result.headline" :cards="result.cards" :note="result.note">
         <template #extra>
           <div class="mt-3.5 rounded-2xl border border-accent/35 bg-gradient-to-br from-[#1b1440] to-[#0f2740] p-5">
             <h3 class="text-[1.05rem] font-bold text-white">Descubra sua composição real</h3>
@@ -93,7 +83,7 @@ function calculate(parsed: ParsedValues) {
             </NuxtLink>
           </div>
         </template>
-      </CalculatorResult>
+      </LazyCalculatorResult>
     </section>
 
     <article class="calc-prose mt-10">
@@ -127,11 +117,11 @@ function calculate(parsed: ParsedValues) {
         (método US Navy).
       </p>
 
-      <CalculatorFaq :items="faq" />
+      <LazyCalculatorFaq hydrate-on-visible :items="faq" />
     </article>
 
     <div class="mt-9 max-w-[760px]">
-      <CalculatorScientificRef :references="['bmi']" />
+      <LazyCalculatorScientificRef hydrate-on-visible :references="['bmi']" />
     </div>
   </div>
 </template>

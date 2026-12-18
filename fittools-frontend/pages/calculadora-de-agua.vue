@@ -37,16 +37,7 @@ const faq: FaqItem[] = [
   }
 ]
 
-useCalculatorSeo({
-  path: '/calculadora-de-agua',
-  title: 'Calculadora de Hidratação Diária — Água por Peso e Treino | FitTools',
-  description:
-    'Calcule quantos litros de água beber por dia conforme seu peso corporal e tempo diário de atividade física. Baseado no posicionamento do ACSM.',
-  ogTitle: 'Calculadora de Hidratação Diária — FitTools',
-  ogDescription: 'Descubra sua meta exata de água considerando sua massa corporal e o volume de suor perdido nos treinos.',
-  appName: 'Calculadora de Água FitTools',
-  faq
-})
+useCalculatorSeo({ path: '/calculadora-de-agua', faq })
 
 const fields: FieldConfig[] = [
   { type: 'number', name: 'kg', label: 'Peso corporal', unit: 'kg', placeholder: '75', min: 30, max: 300 },
@@ -90,7 +81,7 @@ function calculate(parsed: ParsedValues) {
       >
         <template #before><CalculatorAutofillNotice :filled="autofilled" /></template>
       </CalculatorForm>
-      <CalculatorResult v-if="result" :headline="result.headline" :cards="result.cards" :note="result.note">
+      <LazyCalculatorResult v-if="result" :headline="result.headline" :cards="result.cards" :note="result.note">
         <template #extra>
           <div class="mt-3.5 rounded-2xl border border-accent/35 bg-gradient-to-br from-[#1b1440] to-[#0f2740] p-5">
             <h3 class="text-[1.05rem] font-bold text-white">Quantas calorias comer por dia?</h3>
@@ -102,7 +93,7 @@ function calculate(parsed: ParsedValues) {
             </NuxtLink>
           </div>
         </template>
-      </CalculatorResult>
+      </LazyCalculatorResult>
     </section>
 
     <article class="calc-prose mt-10">
@@ -152,11 +143,11 @@ function calculate(parsed: ParsedValues) {
         seguir o que o profissional indicar. Beber demais também faz mal.
       </p>
 
-      <CalculatorFaq :items="faq" />
+      <LazyCalculatorFaq hydrate-on-visible :items="faq" />
     </article>
 
     <div class="mt-9 max-w-[760px]">
-      <CalculatorScientificRef :references="['acsm']" />
+      <LazyCalculatorScientificRef hydrate-on-visible :references="['acsm']" />
     </div>
   </div>
 </template>

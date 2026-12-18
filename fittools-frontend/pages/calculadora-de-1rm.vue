@@ -36,16 +36,7 @@ const faq: FaqItem[] = [
   }
 ]
 
-useCalculatorSeo({
-  path: '/calculadora-de-1rm',
-  title: 'Calculadora de 1RM — Carga Máxima e Repetições (Brzycki & Epley) | FitTools',
-  description:
-    'Calcule sua repetição máxima (1RM) no supino, agachamento ou levantamento terra sem correr risco de lesão. Obtenha a tabela de percentuais para hipertrofia e força.',
-  ogTitle: 'Calculadora de 1RM e Cargas de Treino — FitTools',
-  ogDescription: 'Descubra sua força máxima teórica e todas as cargas de treinamento baseadas em percentuais de intensidade.',
-  appName: 'Calculadora de 1RM FitTools',
-  faq
-})
+useCalculatorSeo({ path: '/calculadora-de-1rm', faq })
 
 const fields: FieldConfig[] = [
   { type: 'number', name: 'w', label: 'Carga levantada', unit: 'kg', placeholder: '80', min: 1, max: 600 },
@@ -87,7 +78,7 @@ function calculate(parsed: ParsedValues) {
         aria-labelledby="calc-title"
         @submit="calculate"
       />
-      <CalculatorResult
+      <LazyCalculatorResult
         v-if="result"
         :headline="result.headline"
         :cards="result.cards"
@@ -105,7 +96,7 @@ function calculate(parsed: ParsedValues) {
             </NuxtLink>
           </div>
         </template>
-      </CalculatorResult>
+      </LazyCalculatorResult>
     </section>
 
     <article class="calc-prose mt-10">
@@ -150,11 +141,11 @@ function calculate(parsed: ParsedValues) {
         <NuxtLink to="/calculadora-de-proteina"><b>meta diária de proteína</b></NuxtLink>.
       </p>
 
-      <CalculatorFaq :items="faq" />
+      <LazyCalculatorFaq hydrate-on-visible :items="faq" />
     </article>
 
     <div class="mt-9 max-w-[760px]">
-      <CalculatorScientificRef :references="['brzycki', 'epley']" />
+      <LazyCalculatorScientificRef hydrate-on-visible :references="['brzycki', 'epley']" />
     </div>
   </div>
 </template>

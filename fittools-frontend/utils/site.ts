@@ -23,6 +23,9 @@ export const LEGAL_LINKS: ReadonlyArray<{ label: string; path: string }> = [
   { label: 'Termos de Uso', path: '/termos' }
 ]
 
+/** id do elemento que mostra o aviso nas paginas de calculadora; o JSON-LD aponta para ele (Requisito 11.7). */
+export const DISCLAIMER_ELEMENT_ID = 'aviso-saude'
+
 /** Aviso exigido em todas as paginas de calculadora (Requisito 11.3). */
 export const CALCULATOR_DISCLAIMER =
   'Estas calculadoras fornecem estimativas baseadas em médias populacionais. Consulte profissionais qualificados de saúde para orientação médica personalizada.'

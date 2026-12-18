@@ -12,13 +12,7 @@ import { announceSessionExpired } from '~/utils/session-restore'
 // Página privada: exige login (middleware auth) e fica fora do sitemap e do robots.txt (nuxt.config).
 definePageMeta({ middleware: 'auth' })
 
-useHead({
-  title: 'Meu perfil | FitTools Brasil',
-  meta: [
-    { name: 'description', content: 'Seu perfil de saúde no FitTools Brasil.' },
-    { name: 'robots', content: 'noindex, nofollow' }
-  ]
-})
+usePageSeo('/perfil')
 
 const userStore = useUserStore()
 const route = useRoute()
@@ -95,10 +89,46 @@ async function onSubmit(parsed: ParsedValues) {
       <p class="mt-2 text-muted">Seus dados ficam salvos para preencher as calculadoras automaticamente.</p>
     </header>
 
-    <!-- Carregando -->
-    <section v-if="status === 'loading'" class="rounded-[18px] border border-line bg-card-bg p-6" aria-busy="true">
-      <p role="status" class="text-muted">Carregando seu perfil…</p>
-    </section>
+    <!-- Carregando: um esqueleto com a MESMA estrutura e medidas do conteúdo final (dois cartões, a grade
+         de campos e o botão). Assim o rodapé e o resto da página não saltam quando os dados chegam
+         (deslocamento de layout, CLS). Os blocos são decorativos; o leitor de tela recebe só o aviso. -->
+    <div v-if="status === 'loading'" aria-busy="true">
+      <p role="status" class="sr-only">Carregando seu perfil…</p>
+      <div aria-hidden="true" class="motion-safe:animate-pulse">
+        <section class="mb-6 rounded-[18px] border border-line bg-card-bg p-6">
+          <div class="mb-4 h-7 w-20 rounded bg-line"></div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div v-for="n in 2" :key="n" class="min-w-0">
+              <div class="mb-1 h-4 w-12 rounded bg-line"></div>
+              <div class="h-6 w-40 max-w-full rounded bg-line/70"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="rounded-[18px] border border-line bg-card-bg p-6">
+          <div class="h-7 w-40 rounded bg-line"></div>
+          <div class="mb-5 mt-1 h-10 rounded bg-line/70 sm:h-5"></div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div v-for="n in 3" :key="`campo-${n}`" class="min-w-0">
+              <div class="mb-1.5 h-4 w-16 rounded bg-line"></div>
+              <div class="h-[50px] rounded-xl border border-line-2 bg-site-bg"></div>
+            </div>
+            <div class="min-w-0 sm:col-span-2">
+              <div class="mb-1.5 h-4 w-28 rounded bg-line"></div>
+              <div class="flex gap-2">
+                <div class="h-[46px] w-28 rounded-xl border border-line-2 bg-site-bg"></div>
+                <div class="h-[46px] w-24 rounded-xl border border-line-2 bg-site-bg"></div>
+              </div>
+            </div>
+            <div v-for="n in 2" :key="`lista-${n}`" class="min-w-0 sm:col-span-2">
+              <div class="mb-1.5 h-4 w-32 rounded bg-line"></div>
+              <div class="h-[50px] rounded-xl border border-line-2 bg-site-bg"></div>
+            </div>
+          </div>
+          <div class="mt-5 h-[52px] w-full rounded-xl bg-line sm:w-44"></div>
+        </section>
+      </div>
+    </div>
 
     <!-- Falha ao carregar (sem conexão ou erro do servidor): a sessão continua valendo -->
     <section v-else-if="status === 'error'" class="rounded-[18px] border border-line bg-card-bg p-6">

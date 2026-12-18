@@ -29,16 +29,7 @@ const faq: FaqItem[] = [
   }
 ]
 
-useCalculatorSeo({
-  path: '/calculadora-de-pace',
-  title: 'Calculadora de Pace de Corrida e Previsão de Provas (Riegel) | FitTools',
-  description:
-    'Calcule seu ritmo médio de corrida (min/km), velocidade em km/h e projete seus tempos para 5k, 10k, meia maratona e maratona pela fórmula de Peter Riegel.',
-  ogTitle: 'Calculadora de Pace de Corrida — FitTools',
-  ogDescription: 'Converta tempo e distância no seu pace exato e descubra suas projeções para provas de 5 km até 42 km.',
-  appName: 'Calculadora de Pace FitTools',
-  faq
-})
+useCalculatorSeo({ path: '/calculadora-de-pace', faq })
 
 const fields: FieldConfig[] = [
   { type: 'number', name: 'km', label: 'Distância', unit: 'km', placeholder: '10', min: 0.4, max: 300 },
@@ -95,7 +86,7 @@ const conversionTable = buildPaceConversionTable()
           </p>
         </template>
       </CalculatorForm>
-      <CalculatorResult v-if="result" :headline="result.headline" :table="result.table" :note="result.note">
+      <LazyCalculatorResult v-if="result" :headline="result.headline" :table="result.table" :note="result.note">
         <template #extra>
           <div class="mt-3.5 rounded-2xl border border-accent/35 bg-gradient-to-br from-[#1b1440] to-[#0f2740] p-5">
             <h3 class="text-[1.05rem] font-bold text-white">Treine no ritmo certo</h3>
@@ -107,7 +98,7 @@ const conversionTable = buildPaceConversionTable()
             </NuxtLink>
           </div>
         </template>
-      </CalculatorResult>
+      </LazyCalculatorResult>
     </section>
 
     <article class="calc-prose mt-10">
@@ -131,7 +122,7 @@ const conversionTable = buildPaceConversionTable()
       </p>
 
       <h2>Tabela de conversão rápida</h2>
-      <CalculatorDataTable class="mt-3" v-bind="conversionTable" />
+      <LazyCalculatorDataTable hydrate-on-visible class="mt-3" v-bind="conversionTable" />
 
       <h2>Limitações da projeção</h2>
       <p>
@@ -142,11 +133,11 @@ const conversionTable = buildPaceConversionTable()
         <NuxtLink to="/calculadora-de-frequencia-cardiaca"><b>zonas de frequência cardíaca</b></NuxtLink>.
       </p>
 
-      <CalculatorFaq :items="faq" />
+      <LazyCalculatorFaq hydrate-on-visible :items="faq" />
     </article>
 
     <div class="mt-9 max-w-[760px]">
-      <CalculatorScientificRef :references="['riegel']" />
+      <LazyCalculatorScientificRef hydrate-on-visible :references="['riegel']" />
     </div>
   </div>
 </template>
