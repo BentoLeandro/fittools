@@ -11,7 +11,7 @@ import {
 // Testes E2E (Task 10.1, Requisito 13.10). Os arquivos ficam em tests/e2e/*.spec.ts.
 // O Vitest so coleta tests/**/*.test.ts, entao os dois executores nao se misturam.
 
-const BASE_URL = 'http://localhost:3000'
+const BASE_URL = FRONTEND_ORIGIN
 const isCI = !!process.env.CI
 
 export default defineConfig({

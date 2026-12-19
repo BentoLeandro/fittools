@@ -4,6 +4,9 @@ import {
   BACKEND_DIR,
   E2E_EMAIL_DOMAIN,
   E2E_EMAIL_PREFIX,
+  PROFILE_FORM_USERS,
+  PROFILE_USER,
+  PROFILE_USER_MINOR,
   SEED_USER,
   assertIsTestDatabase,
   getTestDatabaseUrl
@@ -78,5 +81,40 @@ export function seedTestUser(): void {
     E2E_SEED_EMAIL: SEED_USER.email,
     E2E_SEED_NAME: SEED_USER.name,
     E2E_SEED_PASSWORD: SEED_USER.password
+  })
+}
+
+// Usuarios com perfil de saude (Task 10.3). Recebe a lista em JSON por variavel de ambiente.
+const SEED_PROFILES_SCRIPT = `
+const { PrismaClient } = require('@prisma/client')
+const bcrypt = require('bcrypt')
+const prisma = new PrismaClient()
+async function main() {
+  const users = JSON.parse(process.env.E2E_PROFILE_USERS)
+  // Ninguem entra com esta senha: o teste usa um token assinado (support/session.ts)
+  const passwordHash = await bcrypt.hash(require('crypto').randomBytes(24).toString('hex'), 4)
+  for (const u of users) {
+    await prisma.user.create({
+      // profile null = conta sem perfil de saude
+      data: {
+        id: u.id, email: u.email, name: u.name, password_hash: passwordHash,
+        ...(u.profile ? { health_profile: { create: u.profile } } : {})
+      }
+    })
+  }
+}
+main().finally(() => prisma.$disconnect())
+`
+
+/**
+ * Cria direto no banco os usuarios com perfil de saude usados pelos testes de pre-preenchimento.
+ * Rode depois de `deleteE2eUsers` (o `create` falha se o email ja existe).
+ */
+export function seedProfileUsers(): void {
+  const url = getTestDatabaseUrl()
+  assertIsTestDatabase(url)
+  run(['-e', SEED_PROFILES_SCRIPT], {
+    DATABASE_URL: url,
+    E2E_PROFILE_USERS: JSON.stringify([PROFILE_USER, PROFILE_USER_MINOR, ...Object.values(PROFILE_FORM_USERS)])
   })
 }

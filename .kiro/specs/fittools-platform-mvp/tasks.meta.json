@@ -34,6 +34,82 @@
         "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
         "timestamp": 1797533780382
       }
+    ],
+    "10.3 Criar testes E2E de calculadoras": [
+      {
+        "executionId": "d02df0ca-d123-4d22-9800-f2d74bbcf68e",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797567689471
+      },
+      {
+        "executionId": "d02df0ca-d123-4d22-9800-f2d74bbcf68e",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797567694234
+      },
+      {
+        "executionId": "3b6d5c1f-a802-4c14-93a4-c677e78114f2",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797568404307
+      },
+      {
+        "executionId": "3b6d5c1f-a802-4c14-93a4-c677e78114f2",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797568407715
+      },
+      {
+        "executionId": "8c31b1d3-76ac-4e7a-8d9a-4707183fe7c8",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797574335600
+      },
+      {
+        "executionId": "8c31b1d3-76ac-4e7a-8d9a-4707183fe7c8",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797574340097
+      },
+      {
+        "executionId": "8c31b1d3-76ac-4e7a-8d9a-4707183fe7c8",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797597247140
+      }
+    ],
+    "10.4 Criar testes E2E de perfil de usuário": [
+      {
+        "executionId": "8c31b1d3-76ac-4e7a-8d9a-4707183fe7c8",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797597250798
+      },
+      {
+        "executionId": "8c31b1d3-76ac-4e7a-8d9a-4707183fe7c8",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797597254716
+      },
+      {
+        "executionId": "8c31b1d3-76ac-4e7a-8d9a-4707183fe7c8",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797597694734
+      },
+      {
+        "executionId": "66b32c94-c9b6-4df2-ad22-d1e5c3332de7",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797646385426
+      },
+      {
+        "executionId": "66b32c94-c9b6-4df2-ad22-d1e5c3332de7",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797646390686
+      },
+      {
+        "executionId": "66b32c94-c9b6-4df2-ad22-d1e5c3332de7",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797675431946
+      }
+    ],
+    "10. Fase 10: Testes E2E": [
+      {
+        "executionId": "66b32c94-c9b6-4df2-ad22-d1e5c3332de7",
+        "chatSessionId": "sess_1377d86f-fb71-4d59-8bf1-f0b2c645caa2",
+        "timestamp": 1797675432858
+      }
     ]
   }
 }

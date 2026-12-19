@@ -1,8 +1,16 @@
 import { chromium, type FullConfig } from '@playwright/test'
-import { deleteE2eUsers, migrateTestDatabase, seedTestUser } from './support/database'
+import { deleteE2eUsers, migrateTestDatabase, seedProfileUsers, seedTestUser } from './support/database'
 
-/** Paginas que os testes de autenticacao abrem. */
-const PAGES_TO_WARM_UP = ['/', '/registro', '/login', '/perfil', '/calculadora-de-imc']
+/** Paginas que os testes abrem (autenticacao e calculadoras). */
+const PAGES_TO_WARM_UP = [
+  '/',
+  '/registro',
+  '/login',
+  '/perfil',
+  '/calculadora-de-imc',
+  '/calculadora-de-calorias',
+  '/calculadora-de-1rm'
+]
 
 /**
  * O servidor de desenvolvimento do Nuxt (Vite) compila cada pagina na primeira visita e pode
@@ -31,5 +39,6 @@ export default async function globalSetup(config: FullConfig) {
   migrateTestDatabase()
   deleteE2eUsers()
   seedTestUser()
+  seedProfileUsers()
   await warmUpFrontend(config.projects[0]?.use.baseURL ?? 'http://localhost:3000')
 }
